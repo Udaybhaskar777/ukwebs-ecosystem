@@ -2,11 +2,58 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ukwebs-frontend</title>
+    <title>UK WEBS — Spider-Verse Web Studio &amp; Free Public Utilities</title>
+    <meta name="description" content="UK WEBS Digital Ecosystem by Uday Bhaskar N — Fast React &amp; Full-Stack Web Apps, Client Portals, and Free Public Utilities including UK DocKit Suite, UK Downloaders, and .BAT Launcher Maker." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'light-primary': '#B10019',
+              'light-on-primary': '#FFFFFF',
+              'light-primary-container': '#D91E2A',
+              'light-on-primary-container': '#FFFFFF',
+              'light-secondary': '#2B5BB5',
+              'light-on-secondary': '#FFFFFF',
+              'light-secondary-container': '#D9E2FF',
+              'light-on-secondary-container': '#002D6F',
+              'light-surface': '#F9F9FF',
+              'light-surface-container-lowest': '#FFFFFF',
+              'light-surface-container-low': '#F3F3FA',
+              'light-on-surface': '#1A1B21',
+              'light-on-surface-variant': '#5C3F3D',
+              'light-outline-variant': '#C6C6CD',
+            },
+            fontFamily: {
+              display: ['"Black Ops One"', 'sans-serif'],
+              headline: ['"Black Ops One"', 'sans-serif'],
+              body: ['"Geist"', 'sans-serif'],
+              label: ['"Geist"', 'sans-serif'],
+              mono: ['"Geist Mono"', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
   </head>
-  <body>
+  <body class="bg-[#F9F9FF] text-[#1A1B21] font-body antialiased selection:bg-[#D91E2A] selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

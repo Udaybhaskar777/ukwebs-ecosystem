@@ -6,78 +6,47 @@ export default function Navbar() {
   const { pathname } = useLocation();
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Projects', path: '/projects' },
-    { name: 'Services', path: '/services' },
-    { name: 'Pricing', path: '/pricing' },
-    { name: 'About', path: '/about' },
-    { name: 'Contact', path: '/contact' },
-  ];
+  { name: 'Home', path: '/' },
+  { name: 'Projects', path: '/projects' },
+  { name: 'Services', path: '/services' },
+  { name: 'Pricing', path: '/pricing' },
+  { name: 'Batch Maker', path: '/batch-maker' },
+  { name: 'About', path: '/about' },
+  { name: 'Contact', path: '/contact' },
+];
 
   return (
-    <header
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
-        backgroundColor: 'rgba(7, 11, 20, 0.82)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        borderBottom: '1px solid rgba(148, 163, 184, 0.12)',
-      }}
-    >
-      <div
-        style={{
-          maxWidth: '1220px',
-          margin: '0 auto',
-          padding: '16px 24px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '16px',
-        }}
-      >
+    <header className="sticky top-0 z-50 bg-white border-b-2 border-[#1A1B21]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         {/* BRAND LOGO */}
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <Link to="/" className="flex items-center gap-3 shrink-0" onClick={() => setMenuOpen(false)}>
           <span
-            style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '10px',
-              background: 'linear-gradient(135deg, #38bdf8 0%, #2563eb 100%)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: '900',
-              fontSize: '0.95rem',
-              color: '#fff',
-              letterSpacing: '-0.04em',
-            }}
+            className="w-9 h-9 rounded-md bg-[#D91E2A] text-white border-2 border-[#1A1B21] flex items-center justify-center font-mono text-xs font-bold"
+            style={{ boxShadow: '2px 2px 0px #1A1B21' }}
           >
             UK
           </span>
-          <span style={{ fontWeight: '900', fontSize: '1.2rem', letterSpacing: '-0.02em', color: '#f8fafc' }}>
-            UK <span style={{ color: '#38bdf8' }}>WEBS</span>
+          <span className="font-headline text-xl text-[#1A1B21] tracking-wide">
+            UK <span className="text-[#D91E2A]">WEBS</span>
           </span>
         </Link>
 
-        {/* DESKTOP NAV */}
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+        {/* DESKTOP PILL NAV */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-1 bg-[#F3F3FA] p-1 rounded-full border-2 border-[#1A1B21]"
+        >
           {navLinks.map((link) => {
             const active = pathname === link.path;
             return (
               <Link
                 key={link.path}
                 to={link.path}
-                style={{
-                  padding: '8px 14px',
-                  borderRadius: '10px',
-                  fontSize: '0.9rem',
-                  fontWeight: active ? '700' : '500',
-                  color: active ? '#38bdf8' : '#cbd5e1',
-                  backgroundColor: active ? 'rgba(56, 189, 248, 0.1)' : 'transparent',
-                  transition: 'all 0.18s ease',
-                }}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  active
+                    ? 'bg-[#D91E2A] text-white'
+                    : 'text-[#1A1B21] hover:text-[#B10019]'
+                }`}
               >
                 {link.name}
               </Link>
@@ -85,17 +54,52 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* CTA BUTTON */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        {/* CTA & MOBILE MENU TOGGLE */}
+        <div className="flex items-center gap-2.5">
           <Link
             to="/contact"
-            className="uk-btn-primary"
-            style={{ padding: '9px 18px', fontSize: '0.86rem', borderRadius: '10px' }}
+            className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-[#D91E2A] text-white border-2 border-[#1A1B21] text-xs sm:text-sm font-bold hover:-translate-y-0.5 transition-transform shrink-0"
+            style={{ boxShadow: '2px 2px 0px #1A1B21' }}
           >
-            Launch Project ↗
+            <span>Launch Project</span>
+            <span className="material-symbols-outlined text-base" aria-hidden="true">
+              arrow_outward
+            </span>
           </Link>
+
+          <button
+            type="button"
+            aria-label="Toggle Menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="lg:hidden w-10 h-10 rounded-full bg-[#F3F3FA] border-2 border-[#1A1B21] flex items-center justify-center text-[#1A1B21]"
+          >
+            <span className="material-symbols-outlined">{menuOpen ? 'close' : 'menu'}</span>
+          </button>
         </div>
       </div>
+
+      {/* MOBILE DRAWER */}
+      {menuOpen && (
+        <div className="lg:hidden border-t-2 border-[#1A1B21] bg-white px-4 py-3 flex flex-wrap gap-2">
+          {navLinks.map((link) => {
+            const active = pathname === link.path;
+            return (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={() => setMenuOpen(false)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#1A1B21] ${
+                  active
+                    ? 'bg-[#D91E2A] text-white'
+                    : 'bg-[#F3F3FA] text-[#1A1B21]'
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </header>
   );
 }

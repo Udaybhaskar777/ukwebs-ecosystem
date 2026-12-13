@@ -1,6 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Trash2, Download, Terminal, Globe, AppWindow, FileText, ArrowLeft, CheckCircle2, Briefcase, Power } from 'lucide-react';
+import {
+  Trash2,
+  Download,
+  Terminal,
+  Globe,
+  AppWindow,
+  FileText,
+  ArrowLeft,
+  CheckCircle2,
+  Briefcase,
+  Power,
+} from 'lucide-react';
 import { supabase } from '../supabaseClient';
 
 const JOB_SEEKER_BAT = `@echo off\r
@@ -47,7 +58,7 @@ export default function BatchGenerator() {
   const [delay, setDelay] = useState(1);
   const [items, setItems] = useState([
     { id: 1, type: 'website', label: 'YouTube', value: 'https://www.youtube.com' },
-    { id: 2, type: 'website', label: 'Gemini AI', value: 'https://gemini.google.com' }
+    { id: 2, type: 'website', label: 'Gemini AI', value: 'https://gemini.google.com' },
   ]);
   const [totalCreated, setTotalCreated] = useState(100);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -85,11 +96,11 @@ export default function BatchGenerator() {
   };
 
   const updateItem = (id, field, val) => {
-    setItems(items.map(item => (item.id === id ? { ...item, [field]: val } : item)));
+    setItems(items.map((item) => (item.id === id ? { ...item, [field]: val } : item)));
   };
 
   const removeItem = (id) => {
-    setItems(items.filter(item => item.id !== id));
+    setItems(items.filter((item) => item.id !== id));
   };
 
   const generateBatContent = () => {
@@ -124,8 +135,10 @@ export default function BatchGenerator() {
   };
 
   const handleDownload = async () => {
-    const validItems = items.filter(i => i.value.trim() !== '');
-    if (validItems.length === 0) return alert('Kachitanga oka website, app, or file path add cheyi mawa!');
+    const validItems = items.filter((i) => i.value.trim() !== '');
+    if (validItems.length === 0) {
+      return alert('Kachitanga oka website, app, or file path add cheyi mawa!');
+    }
 
     setIsGenerating(true);
     const safeName = `${fileName.replace(/[^a-zA-Z0-9_-]/g, '_') || 'UKWEBS_Launcher'}.bat`;
@@ -134,110 +147,100 @@ export default function BatchGenerator() {
   };
 
   return (
-    <div style={styles.page}>
-      <style>{`
-        .bat-input:focus, .bat-select:focus {
-          border-color: #2563eb !important;
-          background-color: #ffffff !important;
-          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-        }
-        .bat-add-btn:hover, .bat-ready-btn:hover {
-          transform: translateY(-2px);
-          filter: brightness(0.97);
-        }
-        .bat-download-btn:hover {
-          background-color: #1d4ed8 !important;
-          transform: translateY(-1px);
-        }
-        .bat-del-btn:hover {
-          color: #ef4444 !important;
-          background-color: #fef2f2 !important;
-        }
-        @media (max-width: 768px) {
-          .bat-hero { flex-direction: column; align-items: flex-start !important; }
-          .bat-grid-2 { grid-template-columns: 1fr !important; }
-          .bat-bottom-grid { grid-template-columns: 1fr !important; }
-          .bat-item-row { flex-direction: column; align-items: stretch !important; }
-          .bat-item-name { width: 100% !important; }
-        }
-      `}</style>
-
-      <div style={styles.container}>
-        <Link to="/" style={styles.backLink}>
+    <div className="min-h-screen bg-[#F9F9FF] text-[#1A1B21] py-8 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 font-semibold text-sm text-[#5C3F3D] hover:text-[#B10019] mb-5 transition-colors"
+        >
           <ArrowLeft size={16} /> Back to UK WEBS
         </Link>
 
-        {/* Hero Header Card */}
-        <div className="bat-hero" style={styles.heroCard}>
+        {/* Spider-Verse Comic Hero Header */}
+        <div
+          className="bg-white border-2 border-[#1A1B21] rounded-2xl p-6 sm:p-8 mb-7 flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
+          style={{
+            boxShadow: '4px 4px 0px #1A1B21',
+            backgroundImage: 'radial-gradient(rgba(26, 27, 33, 0.06) 1.25px, transparent 1.25px)',
+            backgroundSize: '16px 16px',
+          }}
+        >
           <div>
-            <div style={styles.badge}>
-              <Terminal size={14} /> FREE AUTOMATION UTILITY
+            <div className="inline-flex items-center gap-2 bg-[#2B5BB5] text-white border-2 border-[#1A1B21] text-xs font-mono font-semibold px-3.5 py-1 rounded-full mb-3">
+              <Terminal size={13} /> FREE WINDOWS AUTOMATION UTILITY
             </div>
-            <h1 style={styles.title}>
-              Instant <span style={{ color: '#2563eb' }}>.BAT</span> Launcher Maker
+            <h1 className="font-headline text-3xl sm:text-4xl text-[#1A1B21] uppercase tracking-tight mb-2">
+              Instant <span className="text-[#D91E2A]">.BAT</span> Launcher Maker
             </h1>
-            <p style={styles.subtitle}>
+            <p className="text-sm sm:text-base text-[#5C3F3D] max-w-2xl leading-relaxed">
               Zero coding tho mee daily websites, PC apps, and study PDFs anni okate double-click tho launch chese batch file create cheskondi—leda kindha ready-made packs direct download cheskondi.
             </p>
           </div>
 
-          <div style={styles.counterBox}>
-            <div style={styles.counterNumber}>{totalCreated.toLocaleString()}+</div>
-            <div style={styles.counterLabel}>BATCH FILES CREATED</div>
+          <div
+            className="bg-[#D9E2FF] border-2 border-[#1A1B21] rounded-2xl px-7 py-4 text-center shrink-0"
+            style={{ boxShadow: '3px 3px 0px #1A1B21' }}
+          >
+            <div className="font-headline text-3xl text-[#2B5BB5]">{totalCreated.toLocaleString()}+</div>
+            <div className="font-mono text-[11px] font-bold text-[#1A1B21] tracking-wider mt-1">
+              BATCH FILES CREATED
+            </div>
           </div>
         </div>
 
-        {/* Ready-Made Download Packs (Job Seekers & Close All) */}
-        <div style={{ marginBottom: '24px' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: '800', color: '#64748b', letterSpacing: '0.6px', marginBottom: '12px' }}>
+        {/* Ready-Made Download Packs */}
+        <div className="mb-7">
+          <div className="font-mono text-xs font-bold text-[#B10019] uppercase tracking-wider mb-3">
             READY-TO-USE DIRECT DOWNLOAD PACKS
           </div>
-          <div className="bat-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '18px' }}>
-            {/* Card 1: Job Seekers */}
-            <div style={styles.readyCard}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* Pack 1: Job Seekers */}
+            <div
+              className="bg-white border-2 border-[#1A1B21] rounded-2xl p-6 flex flex-col justify-between"
+              style={{ boxShadow: '4px 4px 0px #1A1B21' }}
+            >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                  <span style={{ backgroundColor: '#eff6ff', color: '#2563eb', padding: '7px', borderRadius: '10px', display: 'flex' }}>
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="w-10 h-10 rounded-xl bg-[#D9E2FF] text-[#2B5BB5] border-2 border-[#1A1B21] flex items-center justify-center">
                     <Briefcase size={18} />
                   </span>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '800', color: '#0f172a' }}>
-                    Job Aspirant Hub (.BAT)
-                  </h3>
+                  <h3 className="font-headline text-lg text-[#1A1B21]">Job Aspirant Hub (.BAT)</h3>
                 </div>
-                <p style={{ margin: '0 0 16px 0', fontSize: '0.85rem', color: '#475569', lineHeight: '1.5' }}>
-                  LinkedIn, Naukri, Indeed, FreeJobAlert, SarkariResult, IndiaBIX, Testbook, Gemini & local study/resume folders anni okate click tho open avtai.
+                <p className="text-sm text-[#5C3F3D] leading-relaxed mb-5">
+                  LinkedIn, Naukri, Indeed, FreeJobAlert, SarkariResult, IndiaBIX, Testbook, Gemini &amp; local study/resume folders anni okate click tho open avtai.
                 </p>
               </div>
               <button
                 type="button"
-                className="bat-ready-btn"
                 onClick={() => triggerBatDownload(JOB_SEEKER_BAT, 'Job_Aspirant_Hub.bat')}
-                style={{ ...styles.readyBtn, backgroundColor: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}
+                className="w-full py-3 px-4 rounded-full bg-[#2B5BB5] text-white border-2 border-[#1A1B21] font-semibold text-sm flex items-center justify-center gap-2 hover:-translate-y-0.5 transition-transform cursor-pointer"
+                style={{ boxShadow: '2px 2px 0px #1A1B21' }}
               >
                 <Download size={16} /> Download Job_Aspirant_Hub.bat
               </button>
             </div>
 
-            {/* Card 2: Close All Files */}
-            <div style={styles.readyCard}>
+            {/* Pack 2: Close All Files */}
+            <div
+              className="bg-white border-2 border-[#1A1B21] rounded-2xl p-6 flex flex-col justify-between"
+              style={{ boxShadow: '4px 4px 0px #1A1B21' }}
+            >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                  <span style={{ backgroundColor: '#fef2f2', color: '#dc2626', padding: '7px', borderRadius: '10px', display: 'flex' }}>
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="w-10 h-10 rounded-xl bg-[#FFDAD7] text-[#B10019] border-2 border-[#1A1B21] flex items-center justify-center">
                     <Power size={18} />
                   </span>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '800', color: '#0f172a' }}>
-                    Close All Workspace Apps (.BAT)
-                  </h3>
+                  <h3 className="font-headline text-lg text-[#1A1B21]">Close All Workspace Apps (.BAT)</h3>
                 </div>
-                <p style={{ margin: '0 0 16px 0', fontSize: '0.85rem', color: '#475569', lineHeight: '1.5' }}>
-                  Study or work ayipoyaka open lo unna Chrome, Edge, PDF readers & Notepad windows anni okate double-click tho clean ga close chestundhi.
+                <p className="text-sm text-[#5C3F3D] leading-relaxed mb-5">
+                  Study or work ayipoyaka open lo unna Chrome, Edge, PDF readers &amp; Notepad windows anni okate double-click tho clean ga close chestundhi.
                 </p>
               </div>
               <button
                 type="button"
-                className="bat-ready-btn"
                 onClick={() => triggerBatDownload(CLOSE_ALL_BAT, 'Close_All_Apps.bat')}
-                style={{ ...styles.readyBtn, backgroundColor: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca' }}
+                className="w-full py-3 px-4 rounded-full bg-[#D91E2A] text-white border-2 border-[#1A1B21] font-semibold text-sm flex items-center justify-center gap-2 hover:-translate-y-0.5 transition-transform cursor-pointer"
+                style={{ boxShadow: '2px 2px 0px #1A1B21' }}
               >
                 <Download size={16} /> Download Close_All_Apps.bat
               </button>
@@ -246,30 +249,31 @@ export default function BatchGenerator() {
         </div>
 
         {/* Custom Builder Card */}
-        <div style={styles.card}>
-          <div style={{ fontSize: '0.82rem', fontWeight: '800', color: '#0f172a', letterSpacing: '0.4px', marginBottom: '18px' }}>
+        <div
+          className="bg-white border-2 border-[#1A1B21] rounded-2xl p-6 sm:p-7 mb-7"
+          style={{ boxShadow: '4px 4px 0px #1A1B21' }}
+        >
+          <div className="font-headline text-base text-[#1A1B21] uppercase mb-5">
             OR BUILD YOUR OWN CUSTOM .BAT FILE
           </div>
 
-          <div className="bat-grid-2" style={styles.settingsGrid}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-5 mb-5 border-b-2 border-[#1A1B21]">
             <div>
-              <label style={styles.label}>FILE NAME</label>
+              <label className="block font-mono text-xs font-bold text-[#5C3F3D] mb-2">FILE NAME</label>
               <input
                 type="text"
-                className="bat-input"
                 value={fileName}
                 onChange={(e) => setFileName(e.target.value)}
                 placeholder="e.g., Study_Setup or Work_Mode"
-                style={styles.input}
+                className="w-full rounded-lg bg-[#F3F3FA] border-2 border-[#1A1B21] px-3.5 py-2.5 text-sm font-medium focus:border-[#D91E2A] focus:ring-0"
               />
             </div>
             <div>
-              <label style={styles.label}>LAUNCH DELAY</label>
+              <label className="block font-mono text-xs font-bold text-[#5C3F3D] mb-2">LAUNCH DELAY</label>
               <select
-                className="bat-select"
                 value={delay}
                 onChange={(e) => setDelay(Number(e.target.value))}
-                style={styles.input}
+                className="w-full rounded-lg bg-[#F3F3FA] border-2 border-[#1A1B21] px-3.5 py-2.5 text-sm font-medium focus:border-[#D91E2A] focus:ring-0"
               >
                 <option value={0}>0 Seconds (All at once)</option>
                 <option value={1}>1 Second gap (Recommended)</option>
@@ -279,68 +283,63 @@ export default function BatchGenerator() {
           </div>
 
           {/* Add Buttons */}
-          <div style={styles.addBtnRow}>
-            <span style={{ fontSize: '0.75rem', fontWeight: '800', color: '#94a3b8', letterSpacing: '0.5px' }}>
-              ADD ITEMS:
-            </span>
+          <div className="flex flex-wrap items-center gap-2.5 mb-5">
+            <span className="font-mono text-xs font-bold text-[#5C3F3D] mr-1">ADD ITEMS:</span>
             <button
               type="button"
-              className="bat-add-btn"
               onClick={() => addItem('website')}
-              style={{ ...styles.addBtn, backgroundColor: '#eff6ff', color: '#1d4ed8', borderColor: '#bfdbfe' }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D9E2FF] text-[#002D6F] border-2 border-[#1A1B21] text-xs font-bold hover:-translate-y-0.5 transition-transform cursor-pointer"
             >
-              <Globe size={16} /> + Website URL
+              <Globe size={15} /> + Website URL
             </button>
             <button
               type="button"
-              className="bat-add-btn"
               onClick={() => addItem('app')}
-              style={{ ...styles.addBtn, backgroundColor: '#f1f5f9', color: '#0f172a', borderColor: '#cbd5e1' }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F3F3FA] text-[#1A1B21] border-2 border-[#1A1B21] text-xs font-bold hover:-translate-y-0.5 transition-transform cursor-pointer"
             >
-              <AppWindow size={16} /> + PC App (.exe)
+              <AppWindow size={15} /> + PC App (.exe)
             </button>
             <button
               type="button"
-              className="bat-add-btn"
               onClick={() => addItem('file')}
-              style={{ ...styles.addBtn, backgroundColor: '#fef2f2', color: '#dc2626', borderColor: '#fecaca' }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFDAD7] text-[#B10019] border-2 border-[#1A1B21] text-xs font-bold hover:-translate-y-0.5 transition-transform cursor-pointer"
             >
-              <FileText size={16} /> + PDF / Folder
+              <FileText size={15} /> + PDF / Folder
             </button>
           </div>
 
           {/* Dynamic Items List */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div className="flex flex-col gap-3">
             {items.map((item, idx) => (
-              <div key={item.id} className="bat-item-row" style={styles.itemRow}>
-                <span style={{ fontSize: '0.8rem', fontWeight: '800', color: '#94a3b8', minWidth: '24px' }}>
-                  0{idx + 1}
-                </span>
-
-                <span
-                  style={{
-                    ...styles.typeTag,
-                    backgroundColor:
-                      item.type === 'website' ? '#dbeafe' : item.type === 'app' ? '#e2e8f0' : '#fee2e2',
-                    color:
-                      item.type === 'website' ? '#1d4ed8' : item.type === 'app' ? '#1e293b' : '#b91c1c',
-                  }}
-                >
-                  {item.type}
-                </span>
+              <div
+                key={item.id}
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 bg-[#F3F3FA] border-2 border-[#1A1B21] rounded-xl p-3"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs font-bold text-[#5C3F3D] min-w-[24px]">0{idx + 1}</span>
+                  <span
+                    className={`font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full border border-[#1A1B21] ${
+                      item.type === 'website'
+                        ? 'bg-[#D9E2FF] text-[#002D6F]'
+                        : item.type === 'app'
+                        ? 'bg-white text-[#1A1B21]'
+                        : 'bg-[#FFDAD7] text-[#B10019]'
+                    }`}
+                  >
+                    {item.type}
+                  </span>
+                </div>
 
                 <input
                   type="text"
-                  className="bat-input bat-item-name"
                   placeholder="Label (Optional)"
                   value={item.label}
                   onChange={(e) => updateItem(item.id, 'label', e.target.value)}
-                  style={{ ...styles.input, width: '180px', backgroundColor: '#ffffff' }}
+                  className="sm:w-44 rounded-lg bg-white border-2 border-[#1A1B21] px-3 py-2 text-sm focus:border-[#D91E2A] focus:ring-0"
                 />
 
                 <input
                   type="text"
-                  className="bat-input"
                   placeholder={
                     item.type === 'website'
                       ? 'https://github.com'
@@ -350,19 +349,13 @@ export default function BatchGenerator() {
                   }
                   value={item.value}
                   onChange={(e) => updateItem(item.id, 'value', e.target.value)}
-                  style={{
-                    ...styles.input,
-                    flex: 1,
-                    backgroundColor: '#ffffff',
-                    fontFamily: 'monospace',
-                  }}
+                  className="flex-1 rounded-lg bg-white border-2 border-[#1A1B21] px-3 py-2 text-sm font-mono focus:border-[#D91E2A] focus:ring-0"
                 />
 
                 <button
                   type="button"
-                  className="bat-del-btn"
                   onClick={() => removeItem(item.id)}
-                  style={styles.delBtn}
+                  className="self-end sm:self-center p-2 rounded-lg text-[#B10019] hover:bg-[#FFDAD7] transition-colors cursor-pointer"
                   title="Remove"
                 >
                   <Trash2 size={17} />
@@ -373,29 +366,35 @@ export default function BatchGenerator() {
         </div>
 
         {/* Bottom Script Preview + Download CTA */}
-        <div className="bat-bottom-grid" style={styles.bottomGrid}>
-          <div style={styles.previewCard}>
-            <div style={styles.previewHeader}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div
+            className="lg:col-span-7 bg-[#1A1B21] text-white border-2 border-[#1A1B21] rounded-2xl p-6"
+            style={{ boxShadow: '4px 4px 0px #D91E2A' }}
+          >
+            <div className="flex justify-between font-mono text-xs font-bold text-[#9AB7FF] mb-3">
               <span>CUSTOM SCRIPT PREVIEW</span>
               <span>.BAT FORMAT</span>
             </div>
-            <pre style={styles.preCode}>{generateBatContent()}</pre>
+            <pre className="m-0 text-xs text-emerald-400 font-mono whitespace-pre-wrap max-h-52 overflow-y-auto leading-relaxed">
+              {generateBatContent()}
+            </pre>
           </div>
 
-          <div style={styles.actionCard}>
+          <div
+            className="lg:col-span-5 bg-white border-2 border-[#1A1B21] rounded-2xl p-6 flex flex-col justify-between"
+            style={{ boxShadow: '4px 4px 0px #1A1B21' }}
+          >
             <div>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0f172a', margin: '0 0 12px 0' }}>
-                How to Run
-              </h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
-                <div style={styles.tipRow}>
-                  <CheckCircle2 size={16} color="#2563eb" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <h3 className="font-headline text-lg text-[#1A1B21] mb-3">How to Run</h3>
+              <div className="flex flex-col gap-3 mb-6 text-sm text-[#5C3F3D]">
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 size={17} className="text-[#2B5BB5] shrink-0 mt-0.5" />
                   <span>
                     Download ayina <b>.bat</b> file ni Desktop meedha save cheyandi.
                   </span>
                 </div>
-                <div style={styles.tipRow}>
-                  <CheckCircle2 size={16} color="#2563eb" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 size={17} className="text-[#2B5BB5] shrink-0 mt-0.5" />
                   <span>
                     Windows SmartScreen popup osthe <b>More info → Run anyway</b> click cheyandi.
                   </span>
@@ -405,12 +404,12 @@ export default function BatchGenerator() {
 
             <button
               type="button"
-              className="bat-download-btn"
               onClick={handleDownload}
               disabled={isGenerating}
-              style={styles.downloadBtn}
+              className="w-full py-3.5 px-5 rounded-full bg-[#D91E2A] text-white border-2 border-[#1A1B21] font-bold text-sm flex items-center justify-center gap-2 hover:-translate-y-0.5 transition-transform cursor-pointer"
+              style={{ boxShadow: '3px 3px 0px #1A1B21' }}
             >
-              <Download size={19} />
+              <Download size={18} />
               {isGenerating ? 'Generating...' : 'Create Custom Batch File (.BAT)'}
             </button>
           </div>
@@ -419,262 +418,3 @@ export default function BatchGenerator() {
     </div>
   );
 }
-
-const styles = {
-  page: {
-    minHeight: '100vh',
-    backgroundColor: '#f8fafc',
-    color: '#0f172a',
-    padding: '36px 20px 64px',
-  },
-  container: {
-    maxWidth: '1050px',
-    margin: '0 auto',
-  },
-  backLink: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-    fontSize: '0.9rem',
-    fontWeight: '600',
-    color: '#64748b',
-    textDecoration: 'none',
-    marginBottom: '20px',
-  },
-  heroCard: {
-    backgroundColor: '#ffffff',
-    border: '1px solid #e2e8f0',
-    borderRadius: '18px',
-    padding: '28px 32px',
-    boxShadow: '0 4px 20px rgba(15, 23, 42, 0.04)',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: '24px',
-    marginBottom: '24px',
-  },
-  badge: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-    backgroundColor: '#eff6ff',
-    color: '#2563eb',
-    fontSize: '0.75rem',
-    fontWeight: '800',
-    padding: '5px 12px',
-    borderRadius: '999px',
-    letterSpacing: '0.5px',
-    marginBottom: '12px',
-  },
-  title: {
-    fontSize: '2.1rem',
-    fontWeight: '900',
-    color: '#0f172a',
-    margin: '0 0 8px 0',
-    letterSpacing: '-0.8px',
-  },
-  subtitle: {
-    fontSize: '0.96rem',
-    color: '#475569',
-    margin: 0,
-    maxWidth: '580px',
-    lineHeight: '1.6',
-  },
-  counterBox: {
-    backgroundColor: '#eff6ff',
-    border: '1px solid #bfdbfe',
-    borderRadius: '16px',
-    padding: '18px 28px',
-    textAlign: 'center',
-    minWidth: '180px',
-  },
-  counterNumber: {
-    fontSize: '2rem',
-    fontWeight: '900',
-    color: '#2563eb',
-    lineHeight: '1.1',
-  },
-  counterLabel: {
-    fontSize: '0.72rem',
-    fontWeight: '800',
-    color: '#475569',
-    letterSpacing: '0.6px',
-    marginTop: '6px',
-  },
-  readyCard: {
-    backgroundColor: '#ffffff',
-    border: '1px solid #e2e8f0',
-    borderRadius: '16px',
-    padding: '22px',
-    boxShadow: '0 4px 16px rgba(15, 23, 42, 0.03)',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-  },
-  readyBtn: {
-    width: '100%',
-    borderRadius: '10px',
-    padding: '11px 16px',
-    fontSize: '0.88rem',
-    fontWeight: '800',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '8px',
-    cursor: 'pointer',
-    transition: 'all 0.15s ease',
-  },
-  card: {
-    backgroundColor: '#ffffff',
-    border: '1px solid #e2e8f0',
-    borderRadius: '18px',
-    padding: '28px',
-    boxShadow: '0 4px 20px rgba(15, 23, 42, 0.04)',
-    marginBottom: '24px',
-  },
-  settingsGrid: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '18px',
-    paddingBottom: '22px',
-    marginBottom: '22px',
-    borderBottom: '1px solid #f1f5f9',
-  },
-  label: {
-    display: 'block',
-    fontSize: '0.75rem',
-    fontWeight: '800',
-    color: '#64748b',
-    letterSpacing: '0.5px',
-    marginBottom: '8px',
-  },
-  input: {
-    width: '100%',
-    boxSizing: 'border-box',
-    backgroundColor: '#f8fafc',
-    border: '1px solid #cbd5e1',
-    borderRadius: '10px',
-    padding: '10px 14px',
-    fontSize: '0.92rem',
-    fontWeight: '500',
-    color: '#0f172a',
-    outline: 'none',
-    transition: 'all 0.15s ease',
-  },
-  addBtnRow: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: '10px',
-    marginBottom: '20px',
-  },
-  addBtn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '7px',
-    border: '1px solid',
-    borderRadius: '10px',
-    padding: '9px 15px',
-    fontSize: '0.86rem',
-    fontWeight: '700',
-    cursor: 'pointer',
-    transition: 'all 0.15s ease',
-  },
-  itemRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    backgroundColor: '#f8fafc',
-    border: '1px solid #e2e8f0',
-    borderRadius: '12px',
-    padding: '12px',
-  },
-  typeTag: {
-    fontSize: '0.72rem',
-    fontWeight: '800',
-    textTransform: 'uppercase',
-    padding: '5px 10px',
-    borderRadius: '8px',
-    minWidth: '78px',
-    textAlign: 'center',
-  },
-  delBtn: {
-    background: 'transparent',
-    border: 'none',
-    color: '#94a3b8',
-    padding: '8px',
-    borderRadius: '8px',
-    cursor: 'pointer',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transition: 'all 0.15s ease',
-  },
-  bottomGrid: {
-    display: 'grid',
-    gridTemplateColumns: '1.35fr 1fr',
-    gap: '24px',
-  },
-  previewCard: {
-    backgroundColor: '#0f172a',
-    borderRadius: '18px',
-    padding: '22px',
-    color: '#f8fafc',
-    boxShadow: '0 4px 20px rgba(15, 23, 42, 0.08)',
-  },
-  previewHeader: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    fontSize: '0.72rem',
-    fontWeight: '700',
-    color: '#94a3b8',
-    fontFamily: 'monospace',
-    marginBottom: '12px',
-    letterSpacing: '0.5px',
-  },
-  preCode: {
-    margin: 0,
-    fontSize: '0.82rem',
-    color: '#34d399',
-    fontFamily: 'monospace',
-    whiteSpace: 'pre-wrap',
-    maxHeight: '190px',
-    overflowY: 'auto',
-    lineHeight: '1.6',
-  },
-  actionCard: {
-    backgroundColor: '#ffffff',
-    border: '1px solid #e2e8f0',
-    borderRadius: '18px',
-    padding: '24px',
-    boxShadow: '0 4px 20px rgba(15, 23, 42, 0.04)',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-  },
-  tipRow: {
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '8px',
-    fontSize: '0.84rem',
-    color: '#475569',
-    lineHeight: '1.5',
-  },
-  downloadBtn: {
-    width: '100%',
-    backgroundColor: '#2563eb',
-    color: '#ffffff',
-    border: 'none',
-    borderRadius: '12px',
-    padding: '14px 20px',
-    fontSize: '0.96rem',
-    fontWeight: '800',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '8px',
-    cursor: 'pointer',
-    boxShadow: '0 6px 16px rgba(37, 99, 235, 0.25)',
-    transition: 'all 0.15s ease',
-  },
-};

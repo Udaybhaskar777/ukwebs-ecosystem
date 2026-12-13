@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/footer';
+import WebBackground from './components/WebBackground';
 import Home from './pages/Home';
 import About from './pages/about';
 import Services from './pages/services';
@@ -15,9 +16,10 @@ import BatchGenerator from './pages/BatchGenerator';
 function App() {
   return (
     <BrowserRouter>
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <div className="min-h-screen flex flex-col bg-[#F9F9FF] text-[#1A1B21] relative">
+        <WebBackground />
         <Navbar />
-        <main style={{ flex: 1 }}>
+        <main className="flex-1 relative z-10">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />

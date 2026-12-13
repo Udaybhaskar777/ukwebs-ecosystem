@@ -25,12 +25,13 @@ export default function WebBackground() {
     window.addEventListener('resize', handleResize);
     window.addEventListener('mousemove', handleMouseMove);
 
-    const nodeCount = Math.min(40, Math.floor((width * height) / 32000));
-    const nodes = Array.from({ length: nodeCount }, () => ({
+    const nodeCount = Math.min(36, Math.floor((width * height) / 36000));
+    const nodes = Array.from({ length: nodeCount }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
       vx: (Math.random() - 0.5) * 0.35,
       vy: (Math.random() - 0.5) * 0.35,
+      isRed: idx % 2 === 0,
     }));
 
     const draw = () => {
@@ -45,8 +46,8 @@ export default function WebBackground() {
         if (n.y < 0 || n.y > height) n.vy *= -1;
 
         ctx.beginPath();
-        ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(37, 99, 235, 0.25)';
+        ctx.arc(n.x, n.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = n.isRed ? 'rgba(217, 30, 42, 0.28)' : 'rgba(43, 91, 181, 0.28)';
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
@@ -56,19 +57,21 @@ export default function WebBackground() {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(n2.x, n2.y);
-            ctx.strokeStyle = `rgba(100, 116, 139, ${0.15 * (1 - dist / 130)})`;
+            ctx.strokeStyle = `rgba(26, 27, 33, ${0.1 * (1 - dist / 130)})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
         }
 
         const mouseDist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-        if (mouseDist < 170) {
+        if (mouseDist < 175) {
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(37, 99, 235, ${0.32 * (1 - mouseDist / 170)})`;
-          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = n.isRed
+            ? `rgba(217, 30, 42, ${0.32 * (1 - mouseDist / 175)})`
+            : `rgba(43, 91, 181, ${0.32 * (1 - mouseDist / 175)})`;
+          ctx.lineWidth = 1.15;
           ctx.stroke();
         }
       }

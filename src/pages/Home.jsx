@@ -6,6 +6,7 @@ export default function Home() {
   const [featuredProjects, setFeaturedProjects] = useState([]);
   const [totalCount, setTotalCount] = useState(5);
   const [loading, setLoading] = useState(true);
+  const [activeDock, setActiveDock] = useState('dockit');
 
   useEffect(() => {
     async function loadProjects() {
@@ -16,12 +17,53 @@ export default function Home() {
 
       if (!error && data) {
         setTotalCount(count || data.length);
-        setFeaturedProjects(data.slice(0, 3)); // Always 1 balanced 3-card row
+        setFeaturedProjects(data.slice(0, 3));
       }
       setLoading(false);
     }
     loadProjects();
   }, []);
+
+  const dockTools = {
+    dockit: {
+      tab: 'UK DocKit Suite',
+      title: 'UK DocKit Suite',
+      stack: 'React • pdf-lib • HTML5 Canvas',
+      desc: 'All-in-one client-side document studio: SSC/RRB/UPSC photo & signature exact-KB formatter, blank white page PDF remover, PDF merger, and certificate compressor.',
+      endpoint: 'ukdockit-react.vercel.app',
+      url: 'https://ukdockit-react.vercel.app/',
+      internal: false,
+    },
+    downloaders: {
+      tab: 'UK Downloaders',
+      title: 'UK Downloaders',
+      stack: 'React • Vercel Edge • MP3 Engine',
+      desc: 'Paste any Instagram Reel, Post, Carousel, Story, Highlight, YouTube, or X link to extract HD MP4 video, clean MP3 audio, or crisp slide images.',
+      endpoint: 'ukdownloaders-react.vercel.app',
+      url: 'https://ukdownloaders-react.vercel.app/',
+      internal: false,
+    },
+    batch: {
+      tab: 'Batch Maker (.BAT)',
+      title: 'Instant .BAT Launcher Maker',
+      stack: 'React • Supabase • Windows Automation',
+      desc: 'Build one-click Windows .bat launchers for websites, .exe apps, and study PDFs—or download Job Aspirant Hub & Close All Apps packs.',
+      endpoint: '/batch-generator',
+      url: '/batch-generator',
+      internal: true,
+    },
+    bharatyatra: {
+      tab: 'UK Bharat Yatra',
+      title: 'UK Bharat Yatra',
+      stack: 'React • Supabase PostgreSQL',
+      desc: 'State-wise tourism explorer cataloging Indian destinations, heritage guides, and travel logistics.',
+      endpoint: 'uk-bharat-yatra.vercel.app',
+      url: 'https://uk-bharat-yatra.vercel.app/',
+      internal: false,
+    },
+  };
+
+  const currentTool = dockTools[activeDock];
 
   const coreCapabilities = [
     {
@@ -31,333 +73,278 @@ export default function Home() {
     },
     {
       tag: '02 / LOCAL BUSINESS',
-      title: 'WhatsApp Ordering & Menu Portals',
-      desc: 'Zero-commission digital storefronts for cafés, clinics, and local brands with instant WhatsApp checkout.',
+      title: 'Digital Storefronts & Menu Portals',
+      desc: 'Zero-commission digital catalogs and responsive portals for clinics, cafés, and local brands.',
     },
     {
       tag: '03 / BROWSER TOOLS',
       title: 'High-Speed Utility & PWA Tools',
-      desc: 'Installable Progressive Web Apps, media downloaders, and document formatters engineered for mobile speed.',
+      desc: 'Installable Progressive Web Apps, document formatters, and automation utilities engineered for speed.',
     },
   ];
 
   return (
-    <div style={{ maxWidth: '1220px', margin: '0 auto', padding: '44px 24px 96px' }}>
-      {/* BENTO HERO SECTION */}
+    <div className="relative z-10 text-[#1A1B21]">
+      {/* SPIDER-VERSE HERO SECTION */}
       <section
+        className="relative overflow-hidden bg-white border-b-2 border-[#1A1B21]"
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '22px',
-          alignItems: 'stretch',
-          marginBottom: '72px',
+          backgroundImage: 'radial-gradient(rgba(26, 27, 33, 0.065) 1.25px, transparent 1.25px)',
+          backgroundSize: '16px 16px',
         }}
       >
-        {/* LEFT MAIN HERO CARD */}
-        <div
-          className="uk-glass-card"
-          style={{
-            gridColumn: 'span 2',
-            padding: '44px 38px',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            background:
-              'linear-gradient(145deg, rgba(15, 23, 42, 0.9) 0%, rgba(12, 25, 48, 0.85) 100%)',
-          }}
+        {/* Top-Right Crimson Spiderweb */}
+        <svg
+          className="pointer-events-none absolute -top-6 -right-6 w-80 h-80 text-[#D91E2A]/15"
+          viewBox="0 0 240 240"
+          fill="none"
+          aria-hidden="true"
         >
-          <div>
-            <div
-              className="uk-mono"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '6px 14px',
-                borderRadius: '999px',
-                backgroundColor: 'rgba(16, 185, 129, 0.12)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
-                color: '#34d399',
-                fontSize: '0.76rem',
-                fontWeight: '700',
-                marginBottom: '22px',
-              }}
-            >
-              ● AVAILABLE FOR FREELANCE &amp; CUSTOM BUILDS
-            </div>
+          <path d="M240 0L120 120M240 0L240 240M240 0L0 0M240 0L40 180M240 0L180 220M240 0L60 80" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="240" cy="0" r="48" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="240" cy="0" r="96" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="240" cy="0" r="144" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="240" cy="0" r="192" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
 
-            <h1
-              style={{
-                fontSize: 'clamp(2.1rem, 4.4vw, 3.35rem)',
-                fontWeight: '900',
-                lineHeight: 1.1,
-                letterSpacing: '-0.03em',
-                marginBottom: '18px',
-                color: '#f8fafc',
-              }}
+        {/* Top-Left Cobalt Blue Spiderweb */}
+        <svg
+          className="pointer-events-none absolute -top-6 -left-6 w-72 h-72 text-[#2B5BB5]/15"
+          viewBox="0 0 240 240"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M0 0L120 120M0 0L0 240M0 0L240 0M0 0L200 180M0 0L60 220M0 0L180 80" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="0" cy="0" r="48" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="0" cy="0" r="96" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="0" cy="0" r="144" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-6 pt-14 pb-16 flex flex-col items-center text-center gap-6">
+          <div
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#2B5BB5] text-white border-2 border-[#1A1B21]"
+            style={{ boxShadow: '2px 2px 0px #1A1B21' }}
+          >
+            <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+            <span className="font-mono text-xs font-semibold">
+              SPIDER-WEB SPEED • {totalCount}+ LIVE DEPLOYMENTS
+            </span>
+          </div>
+
+          <h1 className="font-headline text-3xl sm:text-5xl lg:text-[52px] lg:leading-[56px] text-[#1A1B21] max-w-4xl uppercase tracking-tight">
+            Fast Web Apps, Client Portals &amp; Free Public Utilities.
+          </h1>
+
+          <p className="text-base sm:text-lg text-[#5C3F3D] max-w-2xl leading-relaxed">
+            Every utility tool we build is free for the public—zero sign-ups, zero paywalls. Explore our live web tools and full-stack platforms, or partner with us to launch your own high-speed website.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
+            <Link
+              to="/projects"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#D91E2A] text-white border-2 border-[#1A1B21] font-semibold text-sm hover:-translate-y-0.5 transition-transform"
+              style={{ boxShadow: '3px 3px 0px #1A1B21' }}
             >
-              Engineering Fast Web Apps,{' '}
-              <span
-                style={{
-                  background: 'linear-gradient(90deg, #38bdf8, #818cf8)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                }}
-              >
-                Client Portals &amp; Smart Utilities.
+              <span>Explore All {totalCount}+ Live Projects</span>
+              <span className="material-symbols-outlined text-base">arrow_forward</span>
+            </Link>
+
+            <Link
+              to="/pricing"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#1A1B21] border-2 border-[#1A1B21] font-semibold text-sm hover:-translate-y-0.5 hover:text-[#B10019] transition-transform"
+              style={{ boxShadow: '3px 3px 0px #1A1B21' }}
+            >
+              <span>View Packages &amp; Pricing</span>
+            </Link>
+          </div>
+
+          {/* INTERACTIVE LIVE TOOL DOCK */}
+          <div
+            className="w-full mt-6 rounded-2xl bg-white border-2 border-[#1A1B21] p-4 md:p-6 text-left"
+            style={{ boxShadow: '4px 4px 0px #1A1B21' }}
+          >
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-[#1A1B21]">
+              <div className="flex flex-wrap items-center gap-1.5 bg-[#F3F3FA] p-1.5 rounded-full border-2 border-[#1A1B21]">
+                {Object.entries(dockTools).map(([key, item]) => {
+                  const active = activeDock === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setActiveDock(key)}
+                      className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#D91E2A] text-white'
+                          : 'text-[#1A1B21] hover:text-[#B10019]'
+                      }`}
+                    >
+                      {item.tab}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D9E2FF] text-[#002D6F] border border-[#2B5BB5] font-mono text-xs font-semibold self-start md:self-auto">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2B5BB5]" />
+                FREE • PUBLIC ACCESS
               </span>
-            </h1>
-
-            <p
-              style={{
-                color: '#94a3b8',
-                fontSize: '1.05rem',
-                maxWidth: '640px',
-                marginBottom: '30px',
-                lineHeight: 1.65,
-              }}
-            >
-              UK WEBS builds production-ready websites, WhatsApp commerce portals, and installable web utilities designed for speed, clean UX, and real business conversions.
-            </p>
-          </div>
-
-          <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-            <Link to="/projects" className="uk-btn-primary">
-              Explore All {totalCount}+ Live Projects →
-            </Link>
-            <Link to="/pricing" className="uk-btn-ghost">
-              View Packages &amp; Pricing
-            </Link>
-          </div>
-        </div>
-
-        {/* RIGHT BENTO METRICS STACK */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-          <div
-            className="uk-glass-card"
-            style={{
-              padding: '28px',
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-            }}
-          >
-            <div className="uk-mono" style={{ color: '#38bdf8', fontSize: '0.78rem', fontWeight: '700' }}>
-              LIVE ECOSYSTEM
             </div>
-            <div style={{ fontSize: '2.7rem', fontWeight: '900', color: '#f8fafc', lineHeight: 1.15, margin: '6px 0' }}>
-              {totalCount}+ Apps
-            </div>
-            <p style={{ color: '#94a3b8', fontSize: '0.88rem' }}>
-              Deployed across Vercel, Cloudflare Workers &amp; Supabase with active daily users.
-            </p>
-          </div>
 
-          <div
-            className="uk-glass-card"
-            style={{
-              padding: '28px',
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-            }}
-          >
-            <div className="uk-mono" style={{ color: '#34d399', fontSize: '0.78rem', fontWeight: '700' }}>
-              CORE STACK
+            <div className="pt-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div className="md:col-span-8 flex flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="font-headline text-xl sm:text-2xl text-[#1A1B21]">{currentTool.title}</h2>
+                  <span className="px-3 py-0.5 rounded-full bg-[#F3F3FA] border border-[#1A1B21] font-mono text-xs text-[#2B5BB5] font-semibold">
+                    {currentTool.stack}
+                  </span>
+                </div>
+                <p className="text-sm text-[#5C3F3D] max-w-2xl leading-relaxed">{currentTool.desc}</p>
+              </div>
+
+              <div className="md:col-span-4 flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end justify-end gap-3">
+                <span className="font-mono text-xs text-[#5C3F3D]">{currentTool.endpoint}</span>
+                {currentTool.internal ? (
+                  <Link
+                    to={currentTool.url}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#2B5BB5] text-white border-2 border-[#1A1B21] font-semibold text-sm hover:-translate-y-0.5 transition-transform"
+                    style={{ boxShadow: '2px 2px 0px #1A1B21' }}
+                  >
+                    <span>Open Live Tool</span>
+                    <span className="material-symbols-outlined text-base">arrow_outward</span>
+                  </Link>
+                ) : (
+                  <a
+                    href={currentTool.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#2B5BB5] text-white border-2 border-[#1A1B21] font-semibold text-sm hover:-translate-y-0.5 transition-transform"
+                    style={{ boxShadow: '2px 2px 0px #1A1B21' }}
+                  >
+                    <span>Open Live Tool</span>
+                    <span className="material-symbols-outlined text-base">arrow_outward</span>
+                  </a>
+                )}
+              </div>
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: '800', color: '#f8fafc', margin: '8px 0 6px' }}>
-              React • PHP • MySQL • Supabase
-            </div>
-            <p style={{ color: '#94a3b8', fontSize: '0.88rem' }}>
-              Modern frontend speed paired with rock-solid backend databases and PWA support.
-            </p>
           </div>
         </div>
       </section>
 
-      {/* FEATURED LIVE DEPLOYMENTS (BALANCED 3-CARD GRID) */}
-      <section style={{ marginBottom: '76px' }}>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            gap: '16px',
-            flexWrap: 'wrap',
-            marginBottom: '28px',
-          }}
-        >
+      {/* FEATURED LIVE DEPLOYMENTS (SUPABASE FEED) */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b-2 border-[#1A1B21]">
           <div>
-            <div
-              className="uk-mono"
-              style={{ color: '#34d399', fontSize: '0.78rem', fontWeight: '700', marginBottom: '6px' }}
-            >
-              ● LIVE PRODUCTION FEED
-            </div>
-            <h2 style={{ fontSize: '2rem', fontWeight: '900', letterSpacing: '-0.02em' }}>
+            <span className="font-mono text-xs font-bold text-[#B10019] uppercase">● LIVE PRODUCTION FEED</span>
+            <h2 className="font-headline text-2xl sm:text-3xl text-[#1A1B21] mt-1">
               Featured Live Deployments
             </h2>
           </div>
 
-          <Link to="/projects" className="uk-btn-ghost" style={{ padding: '10px 18px', fontSize: '0.88rem' }}>
-            View All {totalCount}+ Projects →
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 font-bold text-sm text-[#2B5BB5] hover:text-[#B10019] transition-colors"
+          >
+            <span>Open Full Portfolio ({totalCount}+ Live Builds)</span>
+            <span className="material-symbols-outlined text-base">arrow_forward</span>
           </Link>
         </div>
 
         {loading ? (
-          <div className="uk-glass-card" style={{ padding: '48px', textAlign: 'center', color: '#94a3b8' }}>
-            Loading live deployments...
+          <div
+            className="bg-white border-2 border-[#1A1B21] rounded-xl p-12 text-center font-mono text-sm text-[#5C3F3D]"
+            style={{ boxShadow: '4px 4px 0px #1A1B21' }}
+          >
+            Loading live deployments from Supabase...
           </div>
         ) : (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '22px',
-            }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {featuredProjects.map((project) => (
-              <div
+              <article
                 key={project.id}
-                className="uk-glass-card"
-                style={{
-                  padding: '28px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                }}
+                className="h-full p-6 rounded-xl bg-white border-2 border-[#1A1B21] flex flex-col justify-between gap-6 hover:-translate-y-1.5 hover:border-[#D91E2A] transition-transform"
+                style={{ boxShadow: '4px 4px 0px #1A1B21' }}
               >
-                <div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      marginBottom: '16px',
-                    }}
-                  >
-                    <span
-                      style={{
-                        backgroundColor: 'rgba(56, 189, 248, 0.12)',
-                        color: '#38bdf8',
-                        border: '1px solid rgba(56, 189, 248, 0.25)',
-                        fontSize: '0.75rem',
-                        fontWeight: '700',
-                        padding: '4px 10px',
-                        borderRadius: '8px',
-                      }}
-                    >
+                <header className="flex flex-col gap-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-3 py-0.5 rounded-full bg-[#D91E2A] text-white font-mono text-xs font-semibold">
                       {project.category}
                     </span>
-                    <span className="uk-mono" style={{ color: '#34d399', fontSize: '0.76rem', fontWeight: '700' }}>
-                      ● LIVE
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#2B5BB5]">
+                      <span className="w-2 h-2 rounded-full bg-[#D91E2A]" /> LIVE
                     </span>
                   </div>
+                  <h3 className="font-headline text-xl text-[#1A1B21]">{project.title}</h3>
+                  <p className="text-sm text-[#5C3F3D] leading-relaxed">{project.description}</p>
+                </header>
 
-                  <h3 style={{ fontSize: '1.35rem', fontWeight: '800', color: '#f8fafc', marginBottom: '10px' }}>
-                    {project.title}
-                  </h3>
-
-                  <p style={{ color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '22px' }}>
-                    {project.description}
-                  </p>
-                </div>
-
-                <div>
-                  <div
-                    className="uk-mono"
-                    style={{
-                      fontSize: '0.75rem',
-                      color: '#64748b',
-                      marginBottom: '14px',
-                      paddingTop: '12px',
-                      borderTop: '1px solid rgba(148, 163, 184, 0.12)',
-                    }}
-                  >
-                    STACK: <span style={{ color: '#cbd5e1' }}>{project.tech_stack}</span>
-                  </div>
-
+                <footer className="pt-4 border-t border-[#C6C6CD] flex items-center justify-between gap-4">
+                  <span className="font-mono text-xs text-[#5C3F3D] truncate max-w-[170px]">
+                    {project.tech_stack}
+                  </span>
                   <a
                     href={project.live_url}
                     target="_blank"
                     rel="noreferrer"
-                    style={{
-                      color: '#38bdf8',
-                      fontWeight: '700',
-                      fontSize: '0.92rem',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                    }}
+                    className="inline-flex items-center gap-1 font-bold text-sm text-[#B10019] hover:underline shrink-0"
                   >
-                    Launch Live App ↗
+                    <span>Launch App</span>
+                    <span className="material-symbols-outlined text-base">arrow_outward</span>
                   </a>
-                </div>
-              </div>
+                </footer>
+              </article>
             ))}
           </div>
         )}
 
-        {/* FULL-WIDTH ECOSYSTEM EXPLORE BANNER */}
+        {/* ECOSYSTEM EXPLORE BANNER */}
         <div
-          className="uk-glass-card"
+          className="mt-8 p-6 sm:p-8 rounded-2xl bg-white border-2 border-[#1A1B21] flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
           style={{
-            marginTop: '24px',
-            padding: '26px 32px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '20px',
-            flexWrap: 'wrap',
-            background: 'linear-gradient(90deg, rgba(14, 165, 233, 0.12) 0%, rgba(37, 99, 235, 0.08) 100%)',
-            borderColor: 'rgba(56, 189, 248, 0.28)',
+            boxShadow: '4px 4px 0px #1A1B21',
+            backgroundImage: 'radial-gradient(rgba(26, 27, 33, 0.06) 1.25px, transparent 1.25px)',
+            backgroundSize: '16px 16px',
           }}
         >
           <div>
-            <div style={{ fontWeight: '800', fontSize: '1.12rem', color: '#f8fafc', marginBottom: '4px' }}>
-              Explore Complete Ecosystem &amp; Client Portals ({totalCount}+ Live Builds)
+            <div className="font-headline text-lg sm:text-xl text-[#1A1B21] mb-1">
+              Explore Complete Ecosystem &amp; Automation Tools ({totalCount}+ Live Builds)
             </div>
-            <div style={{ color: '#94a3b8', fontSize: '0.92rem' }}>
-              Includes <strong style={{ color: '#e2e8f0' }}>Matladukundham</strong>,{' '}
-              <strong style={{ color: '#e2e8f0' }}>Uncle Aunty Tea Time</strong>, custom WhatsApp stores, and utility tools.
-            </div>
+            <p className="text-sm text-[#5C3F3D]">
+              Includes <strong>UK DocKit Suite</strong>, <strong>UK Downloaders</strong>,{' '}
+              <strong>UK Bharat Yatra</strong>, <strong>Matladukundham</strong>, and the{' '}
+              <strong>.BAT Launcher Maker</strong>.
+            </p>
           </div>
 
-          <Link to="/projects" className="uk-btn-primary">
-            Open Full Portfolio →
+          <Link
+            to="/projects"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#D91E2A] text-white border-2 border-[#1A1B21] font-semibold text-sm hover:-translate-y-0.5 transition-transform shrink-0"
+            style={{ boxShadow: '3px 3px 0px #1A1B21' }}
+          >
+            <span>Open Full Portfolio →</span>
           </Link>
         </div>
       </section>
 
-      {/* WHAT WE BUILD (3-COLUMN BENTO CAPABILITIES) */}
-      <section>
-        <div style={{ marginBottom: '28px' }}>
-          <div className="uk-mono" style={{ color: '#38bdf8', fontSize: '0.78rem', fontWeight: '700', marginBottom: '6px' }}>
-            CAPABILITIES
-          </div>
-          <h2 style={{ fontSize: '2rem', fontWeight: '900', letterSpacing: '-0.02em' }}>
+      {/* CORE CAPABILITIES */}
+      <section className="max-w-7xl mx-auto px-6 pb-12">
+        <div className="mb-8">
+          <span className="font-mono text-xs font-bold text-[#2B5BB5] uppercase">CAPABILITIES</span>
+          <h2 className="font-headline text-2xl sm:text-3xl text-[#1A1B21] mt-1">
             Built for Speed &amp; Real Users
           </h2>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '22px',
-          }}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {coreCapabilities.map((item) => (
-            <div key={item.tag} className="uk-glass-card" style={{ padding: '28px' }}>
-              <div className="uk-mono" style={{ color: '#38bdf8', fontSize: '0.78rem', fontWeight: '700', marginBottom: '10px' }}>
-                {item.tag}
-              </div>
-              <h3 style={{ fontSize: '1.22rem', fontWeight: '800', color: '#f8fafc', marginBottom: '10px' }}>
-                {item.title}
-              </h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6 }}>{item.desc}</p>
+            <div
+              key={item.tag}
+              className="p-6 rounded-xl bg-white border-2 border-[#1A1B21]"
+              style={{ boxShadow: '4px 4px 0px #1A1B21' }}
+            >
+              <div className="font-mono text-xs font-bold text-[#B10019] mb-2">{item.tag}</div>
+              <h3 className="font-headline text-lg text-[#1A1B21] mb-2">{item.title}</h3>
+              <p className="text-sm text-[#5C3F3D] leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>

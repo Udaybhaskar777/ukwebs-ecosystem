@@ -8,7 +8,7 @@ export default function Admin() {
   const [editingId, setEditingId] = useState(null);
 
   const [title, setTitle] = useState('');
-  const [category, setCategory] = useState('Client Web App');
+  const [category, setCategory] = useState('Utility Tool');
   const [description, setDescription] = useState('');
   const [techStack, setTechStack] = useState('');
   const [liveUrl, setLiveUrl] = useState('');
@@ -36,7 +36,7 @@ export default function Admin() {
   function resetForm() {
     setEditingId(null);
     setTitle('');
-    setCategory('Client Web App');
+    setCategory('Utility Tool');
     setDescription('');
     setTechStack('');
     setLiveUrl('');
@@ -45,7 +45,7 @@ export default function Admin() {
   function startEdit(project) {
     setEditingId(project.id);
     setTitle(project.title || '');
-    setCategory(project.category || 'Client Web App');
+    setCategory(project.category || 'Utility Tool');
     setDescription(project.description || '');
     setTechStack(project.tech_stack || '');
     setLiveUrl(project.live_url || '');
@@ -65,11 +65,7 @@ export default function Admin() {
     };
 
     if (editingId) {
-      const { error } = await supabase
-        .from('projects')
-        .update(payload)
-        .eq('id', editingId);
-
+      const { error } = await supabase.from('projects').update(payload).eq('id', editingId);
       if (error) {
         alert('Error updating project (Check Supabase UPDATE RLS policy): ' + error.message);
       } else {
@@ -102,19 +98,23 @@ export default function Admin() {
 
   if (!authorized) {
     return (
-      <div style={{ maxWidth: '420px', margin: '80px auto', padding: '32px', backgroundColor: '#fff', border: '1px solid #e2e8f0', borderRadius: '16px' }}>
-        <h2 style={{ fontWeight: '800', marginBottom: '16px' }}>🔒 UK WEBS Admin Access</h2>
-        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div
+        className="relative z-10 max-w-md mx-auto my-20 p-8 bg-white border-2 border-[#1A1B21] rounded-2xl text-[#1A1B21]"
+        style={{ boxShadow: '5px 5px 0px #1A1B21' }}
+      >
+        <h2 className="font-headline text-xl mb-4">🔒 UK WEBS Admin Access</h2>
+        <form onSubmit={handleLogin} className="flex flex-col gap-3.5">
           <input
             type="password"
             placeholder="Enter Admin Passcode"
             value={passcode}
             onChange={(e) => setPasscode(e.target.value)}
-            style={{ padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+            className="p-3 rounded-lg bg-[#F3F3FA] border-2 border-[#1A1B21] text-sm"
           />
           <button
             type="submit"
-            style={{ backgroundColor: '#0f172a', color: '#fff', padding: '12px', borderRadius: '8px', fontWeight: '700', border: 'none', cursor: 'pointer' }}
+            className="bg-[#D91E2A] text-white border-2 border-[#1A1B21] py-3 rounded-full font-bold text-sm cursor-pointer"
+            style={{ boxShadow: '2px 2px 0px #1A1B21' }}
           >
             Unlock Dashboard
           </button>
@@ -124,13 +124,13 @@ export default function Admin() {
   }
 
   return (
-    <div style={{ maxWidth: '920px', margin: '0 auto', padding: '60px 24px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: '800' }}>UK WEBS Project Manager</h1>
+    <div className="relative z-10 max-w-4xl mx-auto px-6 py-14 text-[#1A1B21]">
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="font-headline text-2xl sm:text-3xl uppercase">UK WEBS Project Manager</h1>
         <button
           type="button"
           onClick={() => setAuthorized(false)}
-          style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#fff', cursor: 'pointer', fontWeight: '600' }}
+          className="px-4 py-2 rounded-full border-2 border-[#1A1B21] bg-white font-bold text-xs cursor-pointer"
         >
           Lock 🔒
         </button>
@@ -138,92 +138,107 @@ export default function Admin() {
 
       <form
         onSubmit={handleSaveProject}
-        style={{
-          backgroundColor: '#fff',
-          padding: '28px',
-          borderRadius: '16px',
-          border: editingId ? '2px solid #2563eb' : '1px solid #e2e8f0',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '14px',
-          marginBottom: '40px',
-        }}
+        className="bg-white p-7 rounded-2xl border-2 border-[#1A1B21] flex flex-col gap-3.5 mb-10"
+        style={{ boxShadow: editingId ? '5px 5px 0px #2B5BB5' : '4px 4px 0px #1A1B21' }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 style={{ fontWeight: '800', color: editingId ? '#2563eb' : '#0f172a' }}>
+        <div className="flex justify-between items-center">
+          <h3 className="font-headline text-lg text-[#1A1B21]">
             {editingId ? `✏️ Editing Project #${editingId}` : '+ Publish New Live Project'}
           </h3>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              style={{ backgroundColor: '#f1f5f9', color: '#334155', padding: '6px 12px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontWeight: '600' }}
+              className="bg-[#F3F3FA] border border-[#1A1B21] px-3 py-1 rounded-full text-xs font-bold cursor-pointer"
             >
               Cancel Edit
             </button>
           )}
         </div>
 
-        <input required placeholder="Project Title" value={title} onChange={(e) => setTitle(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
-        <input required placeholder="Category (e.g., Client Web App, Utility Tool)" value={category} onChange={(e) => setCategory(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
-        <textarea required rows={3} placeholder="Short Description" value={description} onChange={(e) => setDescription(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
-        <input required placeholder="Tech Stack (e.g., React, Vercel, Tailwind)" value={techStack} onChange={(e) => setTechStack(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
-        <input required placeholder="Live URL (https://...)" value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
+        <input
+          required
+          placeholder="Project Title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          className="p-2.5 rounded-lg bg-[#F3F3FA] border-2 border-[#1A1B21] text-sm"
+        />
+        <input
+          required
+          placeholder="Category (e.g., Utility Tool, Web Platform)"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          className="p-2.5 rounded-lg bg-[#F3F3FA] border-2 border-[#1A1B21] text-sm"
+        />
+        <textarea
+          required
+          rows={3}
+          placeholder="Short Description"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          className="p-2.5 rounded-lg bg-[#F3F3FA] border-2 border-[#1A1B21] text-sm"
+        />
+        <input
+          required
+          placeholder="Tech Stack (e.g., React, Vercel, Tailwind)"
+          value={techStack}
+          onChange={(e) => setTechStack(e.target.value)}
+          className="p-2.5 rounded-lg bg-[#F3F3FA] border-2 border-[#1A1B21] text-sm"
+        />
+        <input
+          required
+          placeholder="Live URL (https://...)"
+          value={liveUrl}
+          onChange={(e) => setLiveUrl(e.target.value)}
+          className="p-2.5 rounded-lg bg-[#F3F3FA] border-2 border-[#1A1B21] text-sm"
+        />
 
         <button
           type="submit"
           disabled={saving}
-          style={{ backgroundColor: editingId ? '#16a34a' : '#2563eb', color: '#fff', padding: '12px', borderRadius: '8px', fontWeight: '700', border: 'none', cursor: 'pointer' }}
+          className="bg-[#2B5BB5] text-white border-2 border-[#1A1B21] py-3 rounded-full font-bold text-sm cursor-pointer"
+          style={{ boxShadow: '2px 2px 0px #1A1B21' }}
         >
           {saving ? 'Saving...' : editingId ? 'Save Changes to Live Site' : 'Publish to Live Site'}
         </button>
       </form>
 
-      <h3 style={{ fontWeight: '800', marginBottom: '16px' }}>Currently Live Projects ({projects.length})</h3>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <h3 className="font-headline text-lg mb-4">Currently Live Projects ({projects.length})</h3>
+      <div className="flex flex-col gap-3">
         {projects.map((p) => (
           <div
             key={p.id}
-            style={{
-              backgroundColor: '#fff',
-              padding: '18px',
-              borderRadius: '12px',
-              border: '1px solid #e2e8f0',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '16px',
-              flexWrap: 'wrap',
-            }}
+            className="bg-white p-4 rounded-xl border-2 border-[#1A1B21] flex justify-between items-center gap-4 flex-wrap"
+            style={{ boxShadow: '3px 3px 0px #1A1B21' }}
           >
-            <div style={{ flex: 1, minWidth: '240px' }}>
-              <div style={{ fontWeight: '800', fontSize: '1.05rem' }}>
-                {p.title} <span style={{ color: '#64748b', fontWeight: '500', fontSize: '0.88rem' }}>• {p.category}</span>
+            <div className="flex-1 min-w-[240px]">
+              <div className="font-bold text-base">
+                {p.title} <span className="text-[#5C3F3D] font-mono text-xs">• {p.category}</span>
               </div>
-              <p style={{ color: '#475569', fontSize: '0.88rem', margin: '4px 0' }}>{p.description}</p>
-              <div style={{ fontSize: '0.8rem', color: '#2563eb' }}>{p.live_url}</div>
+              <p className="text-xs text-[#5C3F3D] my-1">{p.description}</p>
+              <div className="font-mono text-xs text-[#2B5BB5]">{p.live_url}</div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="flex items-center gap-2">
               <a
                 href={p.live_url}
                 target="_blank"
                 rel="noreferrer"
-                style={{ padding: '8px 12px', borderRadius: '8px', backgroundColor: '#eff6ff', color: '#2563eb', fontWeight: '700', textDecoration: 'none', fontSize: '0.85rem' }}
+                className="px-3 py-1.5 rounded-full bg-[#D9E2FF] text-[#002D6F] border border-[#1A1B21] font-bold text-xs"
               >
                 Visit ↗
               </a>
               <button
                 type="button"
                 onClick={() => startEdit(p)}
-                style={{ padding: '8px 12px', borderRadius: '8px', backgroundColor: '#fef3c7', color: '#b45309', fontWeight: '700', border: 'none', cursor: 'pointer', fontSize: '0.85rem' }}
+                className="px-3 py-1.5 rounded-full bg-amber-100 text-amber-900 border border-[#1A1B21] font-bold text-xs cursor-pointer"
               >
                 Edit
               </button>
               <button
                 type="button"
                 onClick={() => handleDeleteProject(p.id, p.title)}
-                style={{ padding: '8px 12px', borderRadius: '8px', backgroundColor: '#fee2e2', color: '#b91c1c', fontWeight: '700', border: 'none', cursor: 'pointer', fontSize: '0.85rem' }}
+                className="px-3 py-1.5 rounded-full bg-[#FFDAD7] text-[#B10019] border border-[#1A1B21] font-bold text-xs cursor-pointer"
               >
                 Delete
               </button>
